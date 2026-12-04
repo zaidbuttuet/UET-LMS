@@ -196,7 +196,7 @@ main()
                         else
                         {
                             cout << endl;
-                            cout << "Marks Should Be Greater or Equal to 0 " << endl;
+                            cout << "Marks Should Be in a Range (0 to 100) " << endl;
                         }
                     }
 

@@ -552,7 +552,7 @@ main()
                             {
                                 cout << endl;
                                 cout << " ---------------------------------------------------------- " << endl;
-                                cout << " ------------ List of All Students with Grade: ------------ " << endl;
+                                cout << " ------------- List of All Students with Grade ------------ " << endl;
                                 cout << " ---------------------------------------------------------- " << endl;
                                 cout << endl;
                                 cout << left << setw(15) << "Name" << right << setw(10) << "REG.No" << right << setw(10) << "Grade" << endl;
@@ -595,7 +595,7 @@ main()
                 }
                 if (!result)
                 {
-                    role_menu();
+                    break;
                 }
             }
         }
@@ -685,12 +685,81 @@ main()
                     // Update Student Marks
                     else if (choice == "3")
                     {
-                        
+                        string regNo, new_regNo, new_name;
+                        int new_marks;
+                        bool edit = false;
+
+                        cout << right << setw(70) << "**************** UPDATE RECORD ****************" << endl;
+                        cout << "Enter Registration Number to Search: ";
+                        cin >> regNo;
+
+                        for (int i = 0; i < 100; i++)
+                        {
+                            if (reg_no[i] == regNo)
+                            {
+                                cout << endl;
+                                cout << " ---------------------------------------- " << endl;
+                                cout << " ------------ STUDENT RECORD ------------ " << endl;
+                                cout << " ---------------------------------------- " << endl;
+                                cout << " Student Name: " << name[i] << endl;
+                                cout << " Student Marks: " << marks[i] << endl;
+                                cout << endl;
+
+                                cout << "Enter New Name to Update: ";
+                                cin >> new_name;
+
+                                name[i] = new_name;
+
+                                cout << "Enter Student New Marks: ";
+                                cin >> new_marks;
+
+                                marks[i] = new_marks;
+
+                                cout << right << setw(70) << "**************** UPDATED SUCCESSFULLY****************";
+                                edit = true;
+                                break;
+                            }
+                        }
+
+                        if (!edit)
+                        {
+                            cout << "\nSorry!No Student Exists with that Registration Number." << endl;
+                        }
                     }
 
                     // View Student Grade
                     else if (choice == "4")
                     {
+                        string RegNo;
+                        bool is_found = false;
+
+                        cout << " ------------------------------------------- " << endl;
+                        cout << " --------------   Students  Grade ---------- " << endl;
+                        cout << " ------------------------------------------- " << endl;
+                        cout << endl;
+
+                        cout << "Enter Student Registration Number to Search: ";
+                        cin >> RegNo;
+
+                        for (int i = 0; i < 100; i++)
+                        {
+                            if (RegNo == reg_no[i])
+                            {
+                                cout << endl;
+                                cout << left << setw(15) << "Name" << right << setw(10) << "Grade" << endl;
+                                cout << endl;
+
+                                cout << left << setw(15) << name[i] << right << setw(10) << grade_cal(marks[i]) << endl;
+                                is_found = true;
+                                break;
+                            }
+                        }
+
+                        if (!is_found)
+                        {
+                            cout << right << setw(70) << "****** No Student Exist in this System ******" << endl;
+                            cout << endl;
+                        }
                     }
 
                     // View Class Statistics

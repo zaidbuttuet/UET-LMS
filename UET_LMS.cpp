@@ -1,8 +1,10 @@
 #include <iostream>
 #include <conio.h>
 #include <iomanip>
+#include <fstream>
 using namespace std;
 
+// Banner for UET LMS
 void banner()
 {
     cout << right << setw(70) << "***********************************************" << endl;
@@ -11,8 +13,38 @@ void banner()
     cout << endl;
 }
 
+// banner for authentification
+void authentification_banner()
+{
+    cout << endl;
+    cout << right << setw(60) << "----------------------------" << endl;
+    cout << right << setw(60) << "     Authentification Menu  " << endl;
+    cout << right << setw(60) << "----------------------------" << endl;
+    cout << endl;
+}
+
+// authentification Menu
+string authentification_menu()
+{
+    string choice;
+
+    cout << endl;
+    cout << "Select one of the Following Options.. " << endl;
+    cout << endl;
+    cout << "1. Log In" << endl;
+    cout << "2. Sign Up" << endl;
+    cout << "3. Exit" << endl;
+
+    cout << "Enter Your Choice: ";
+    cin >> choice;
+
+    return choice;
+}
+
+// Role Menu(admin, instructor,student)
 string role_menu()
 {
+    system("cls");
     string choice;
     cout << endl;
     cout << right << setw(70) << "************** Select Your Role ***************" << endl;
@@ -30,8 +62,10 @@ string role_menu()
     return choice;
 }
 
+// banner for Admin Loggin
 void admin_login_banner()
 {
+    system("cls");
     cout << endl;
     cout << right << setw(60) << "----------------------------" << endl;
     cout << right << setw(60) << "        Admin Login         " << endl;
@@ -39,55 +73,90 @@ void admin_login_banner()
     cout << endl;
 }
 
-bool admin_login(string email, string pass)
+// Admin Login
+bool admin_login(string email[], string pass[], string filename)
 {
+    const int size = 100;
+    admin_login_banner();    // Admin Dashboard Banner
+    string e_mail, password; // the email which will enter user
 
-    // Admin Credentials
-    const string admin_email = "Zaid";
-    const string admin_pass = "Zaid123";
+    string file_email, file_pass;
 
-    string e_mail, password;
-
-    int attempts = 3; // admin login attempts
+    int attempts = 3; // Admin login attempts
     cout << "Dear User! You have Three attempts to login " << endl;
     cout << endl;
 
+    cin.ignore(1000, '\n');
+    // For three Attempts
     for (int i = 1; i <= 3; i++)
     {
         cout << "Enter Admin Email: ";
-        cin >> email;
+        getline(cin, e_mail);
 
         cout << "Enter Admin Password: ";
-        cin >> pass;
+        getline(cin, password);
 
-        if (email == admin_email && pass == admin_pass)
+        // File handling that Read existing login credentials
+        fstream file;
+        file.open(filename, ios::in);
+
+        bool found = false;
+
+        while (getline(file, file_email))
         {
-            cout << endl;
-            cout << right << setw(70) << "******** You have Successfully Logged In ********" << endl;
-            return true;
+            getline(file, file_pass);
+
+            if (e_mail == file_email && password == file_pass)
+            {
+                found = true;
+                break;
+            }
+        }
+
+        file.close();
+
+        if (found)
+        {
+            cout << "Login Successfully!";
         }
         else
         {
-            attempts--;
-            cout << endl;
-            cout << right << setw(70) << "********** Incorrect Admin Email or Admin Password **********" << endl;
-            cout << endl;
-
-            if (attempts != 0)
-            {
-                cout << "You have " << attempts << " attempts Left" << endl;
-            }
-
-            if (attempts == 0)
-            {
-                cout << endl;
-                cout << right << setw(70) << "******** Incorrect Login Attempts ********" << endl;
-                cout << endl;
-                cout << right << setw(70) << "******** You Have Been Logged Out From The Admin Menu ********" << endl;
-                return false;
-            }
+            cout << "Invalid Email or Password!";
         }
     }
+
+    // To check each index in admin email and pass
+    for (int i = 0; i < size; i++)
+    {
+        if (email[i] == e_mail && pass[i] == password)
+        {
+            cout << endl;
+            cout << right << setw(70) << "******** You have Successfully Logged In ********" << endl;
+
+            system("pause");
+            return true;
+        }
+    }
+
+    attempts--;
+
+    if (attempts != 0)
+    {
+        cout << endl;
+        cout << right << setw(85) << "********** Incorrect Admin Email or Admin Password **********" << endl;
+        cout << endl;
+        cout << "You have " << attempts << " attempts Left" << endl;
+    }
+
+    if (attempts == 0)
+    {
+        cout << endl;
+        cout << right << setw(75) << "******** Incorrect Login Attempts ********" << endl;
+        cout << endl;
+        cout << right << setw(85) << "******** You Have Been Logged Out From The Admin Menu ********" << endl;
+        return false;
+    }
+    return false;
 }
 
 void admin_dashboard()
@@ -101,6 +170,7 @@ void admin_dashboard()
 
 string admin_menu()
 {
+    system("cls");
     admin_dashboard();
 
     string choice;
@@ -122,6 +192,7 @@ string admin_menu()
 
 void instructor_login_banner()
 {
+    system("cls");
     cout << endl;
     cout << right << setw(60) << "----------------------------" << endl;
     cout << right << setw(60) << "       Instructor Login     " << endl;
@@ -129,59 +200,69 @@ void instructor_login_banner()
     cout << endl;
 }
 
-bool instructor_login(string email, string pass)
+bool instructor_login(string email[], string pass[])
 {
-
-    // Instructor Credentials
-    const string instructor_email = "Zaid";
-    const string instructor_pass = "Zaid123";
-
+    instructor_login_banner();
     string e_mail, password;
+    const int size = 100;
 
-    int attempts = 3; // admin login attempts
+    int attempts = 3; // Instructor login attempts
     cout << "Dear User! You have three attempts to login " << endl;
     cout << endl;
 
     for (int i = 1; i <= 3; i++)
     {
         cout << "Enter Instructor Email: ";
-        cin >> email;
+        cin >> e_mail;
 
         cout << "Enter Instructor Password: ";
-        cin >> pass;
+        cin >> password;
 
-        if (email == instructor_email && pass == instructor_pass)
+        for (int i = 0; i < size; i++)
         {
-            cout << endl;
-            cout << right << setw(70) << "******** You have Successfully Logged In ********" << endl;
-            return true;
+            if (email[i] == e_mail && pass[i] == password)
+            {
+                cout << endl;
+                cout << right << setw(70) << "******** You have Successfully Logged In ********" << endl;
+                system("pause");
+                return true;
+            }
         }
-        else
+        attempts--;
+
+        if (attempts != 0)
         {
-            attempts--;
             cout << endl;
-            cout << right << setw(70) << "********** Incorrect Instructor Email or Password **********" << endl;
+            cout << right << setw(85) << "********** Incorrect Instructor Email or Password **********" << endl;
             cout << endl;
+            cout << "You have " << attempts << " attempts Left" << endl;
+        }
 
-            if (attempts != 0)
-            {
-                cout << "You have " << attempts << " attempts Left" << endl;
-            }
-
-            if (attempts == 0)
-            {
-                cout << endl;
-                cout << right << setw(70) << "******** Incorrect Login Attempts ********" << endl;
-                cout << endl;
-                cout << right << setw(70) << "******** You Have Been Logged Out From The Instructor Menu ********" << endl;
-                return false;
-            }
+        if (attempts == 0)
+        {
+            cout << endl;
+            cout << right << setw(70) << "******** Incorrect Login Attempts ********" << endl;
+            cout << endl;
+            cout << right << setw(85) << "******** You Have Been Logged Out From The Instructor Menu ********" << endl;
+            return false;
         }
     }
+    return false; // Executes when naturally for loop completes
 }
 
-string instructor_dashboard()
+void instructor_dashboard()
 {
+    system("cls");
+    cout << endl;
+    cout << right << setw(60) << "----------------------------" << endl;
+    cout << right << setw(60) << "     Instructor Dashboard   " << endl;
+    cout << right << setw(60) << "----------------------------" << endl;
+    cout << endl;
+}
+
+string instructor_menu()
+{
+    instructor_dashboard();
     string choice;
 
     cout << "Select one of The Following Options.. " << endl;
@@ -201,6 +282,7 @@ string instructor_dashboard()
 
 void student_login_banner()
 {
+    system("cls");
     cout << endl;
     cout << right << setw(60) << "-----------------------------" << endl;
     cout << right << setw(60) << "         Student Login       " << endl;
@@ -208,54 +290,84 @@ void student_login_banner()
     cout << endl;
 }
 
-bool student_login(string email, string pass)
+bool student_login(string email[], string pass[])
 {
-
-    // Admin Credentials
-    const string student_email = "Zaid";
-    const string student_pass = "Zaid123";
-
+    student_login_banner();
     string e_mail, password;
 
-    int attempts = 3; // admin login attempts
-    cout << "Dear User! You have three attempts to login " << endl;
+    // maximum 100 Students
+    const int size = 100;
+
+    int attempts = 3; // Student login attempts
+
+    cout << "Dear Student! You have three attempts to login " << endl;
     cout << endl;
 
     for (int i = 1; i <= 3; i++)
     {
         cout << "Enter Student Email: ";
-        cin >> email;
+        cin >> e_mail;
 
-        cout << "Enter Password: ";
-        cin >> pass;
+        cout << "Enter Email Password: ";
+        cin >> password;
 
-        if (email == student_email && pass == student_email)
+        for (int i = 0; i < size; i++)
         {
-            cout << endl;
-            cout << right << setw(70) << "******** You have Successfully Logged In ********" << endl;
-            return true;
+            if (email[i] == e_mail && pass[i] == password)
+            {
+                cout << endl;
+                cout << right << setw(70) << "******** You have Successfully Logged In ********" << endl;
+                system("pause");
+                return true;
+            }
         }
-        else
+
+        attempts--;
+        cout << endl;
+        cout << right << setw(85) << "********** Incorrect Student Email or Student Password **********" << endl;
+        cout << endl;
+
+        if (attempts != 0)
         {
-            attempts--;
-            cout << endl;
-            cout << right << setw(70) << "********** Incorrect Student Email or Student Password **********" << endl;
-            cout << endl;
+            cout << "You have " << attempts << " attempts Left" << endl;
+        }
 
-            if (attempts != 0)
-            {
-                cout << "You have " << attempts << " attempts Left" << endl;
-            }
-
-            if (attempts == 0)
-            {
-                cout << "Sorry! The Program is Closed..." << endl;
-                return false;
-            }
+        if (attempts == 0)
+        {
+            return false;
         }
     }
 }
 
+void student_dashboard()
+{
+    system("cls");
+    cout << endl;
+    cout << right << setw(60) << "----------------------------" << endl;
+    cout << right << setw(60) << "      Student Dashboard     " << endl;
+    cout << right << setw(60) << "----------------------------" << endl;
+    cout << endl;
+}
+
+string student_menu()
+{
+    student_dashboard();
+    string choice;
+
+    cout << "Select One of The Following Options.." << endl;
+    cout << endl;
+    cout << "1. View My Profile" << endl;
+    cout << "2. View My Marks" << endl;
+    cout << "3. View My Grade" << endl;
+    cout << "4. Logout" << endl;
+
+    cout << "Enter Your Choice: ";
+    cin >> choice;
+
+    return choice;
+}
+
+// Yahan Tak Login or Menus Thy
 char grade_cal(int marks)
 {
     char grade;
@@ -264,7 +376,7 @@ char grade_cal(int marks)
         grade = 'A';
     else if (marks > 65)
         grade = 'B';
-    else if (marks > 30)
+    else if (marks > 50)
         grade = 'C';
     else if (marks > 30)
         grade = 'D';
@@ -272,6 +384,69 @@ char grade_cal(int marks)
         grade = 'F';
 
     return grade;
+}
+
+void admin_signup_banner()
+{
+    cout << endl;
+    cout << right << setw(60) << "----------------------------" << endl;
+    cout << right << setw(60) << "         Admin Signup       " << endl;
+    cout << right << setw(60) << "----------------------------" << endl;
+    cout << endl;
+}
+
+void instructor_signup_banner()
+{
+    cout << endl;
+    cout << right << setw(60) << "----------------------------" << endl;
+    cout << right << setw(60) << "      Instructor Signup     " << endl;
+    cout << right << setw(60) << "----------------------------" << endl;
+    cout << endl;
+}
+
+void student_signup_banner()
+{
+    cout << endl;
+    cout << right << setw(60) << "----------------------------" << endl;
+    cout << right << setw(60) << "        Student Signup      " << endl;
+    cout << right << setw(60) << "----------------------------" << endl;
+    cout << endl;
+}
+
+bool signup(string email[], string password[], int size, string filename)
+{
+    fstream file;
+    file.open(filename, ios::app);
+
+    string e_mail, pass;
+
+    cout << "Choose Email: ";
+    cin.ignore();
+    getline(cin, e_mail);
+
+    file << e_mail;
+    file << endl;
+
+    cout << endl;
+    cout << "Choose Password: ";
+    getline(cin, pass);
+
+    file << pass;
+    file << endl;
+
+    file.close();
+
+    for (int i = 0; i < size; i++)
+    {
+        if (email[i] == "NV" && password[i] == "NV")
+        {
+            email[i] = e_mail;
+            password[i] = pass;
+
+            return true;
+        }
+    }
+    return false;
 }
 
 // Class Statistics Menu
@@ -317,12 +492,69 @@ string menu()
     return choice;
 }
 
-main()
+void student_list_banner()
+{
+    cout << endl;
+    cout << " ---------------------------------------------------------- " << endl;
+    cout << " ------------- List of All Students with Grade ------------ " << endl;
+    cout << " ---------------------------------------------------------- " << endl;
+    cout << endl;
+}
+
+void add_student_banner()
+{
+    cout << endl;
+    cout << " -------------------------------------- " << endl;
+    cout << " ------------- ADD STUDENT ------------ " << endl;
+    cout << " -------------------------------------- " << endl;
+    cout << endl;
+}
+
+void student_record_banner()
+{
+    system("cls");
+    cout << endl;
+    cout << " ---------------------------------------- " << endl;
+    cout << " ------------ STUDENT RECORD ------------ " << endl;
+    cout << " ---------------------------------------- " << endl;
+}
+
+void update_record_banner()
+{
+    system("cls");
+    cout << endl;
+    cout << " ---------------------------------------- " << endl;
+    cout << " ------------ UPDATE RECORD ------------- " << endl;
+    cout << " ---------------------------------------- " << endl;
+}
+
+int main()
 {
     system("cls");
     string name[100];
     string reg_no[100];
     int marks[100];
+
+    const int size = 100;
+
+    string admin_email[size];
+    string admin_pass[size];
+    string instructor_email[size];
+    string instructor_pass[size];
+    string student_email[size];
+    string student_pass[size];
+
+    for (int i = 0; i < size; i++)
+    {
+        admin_email[i] = "NV";
+        admin_pass[i] = "NV";
+
+        instructor_email[i] = "NV";
+        instructor_pass[i] = "NV";
+
+        student_email[i] = "NV";
+        student_pass[i] = "NV";
+    }
 
     for (int i = 0; i < 100; i++)
     {
@@ -334,613 +566,685 @@ main()
     int std_count = 0;
 
     banner(); // Main Banner
+    authentification_banner();
 
-    while (true)
+    while (true) // For login, signup and exit
     {
+        // Authentification Menu
+        string result = authentification_menu();
 
-        string choice = role_menu(); // main choice Menu
-
-        if (choice == "1") // Admin Role
+        // Log In
+        if (result == "1")
         {
-            admin_login_banner(); // Admin Dashboard Banner
+            string choice = role_menu(); // main choice Menu
 
-            string email, admin_pass;
-            bool result = admin_login(email, admin_pass); // Admin login
-
-            while (true) // To Keep in Admin Menu untill user enter 6
+            // Login in Admin Role
+            if (choice == "1")
             {
-                if (result)
+                bool result = admin_login(admin_email, admin_pass,"admin.txt"); // Admin Login
+                while (true)
                 {
-                    string choice = admin_menu();
-
-                    // Add A Student
-                    if (choice == "1")
+                    if (result)
                     {
-                        bool added = false;
+                        string choice = admin_menu();
 
-                        string reg_No;
-                        int Marks;
-                        for (int i = 0; i < 100; i++)
+                        // Add A Student
+                        if (choice == "1")
                         {
-                            if (name[i] == "NV" && reg_no[i] == "NV" && marks[i] == -1)
+                            bool added = false;
+
+                            string reg_No;
+                            int Marks;
+                            for (int i = 0; i < 100; i++)
                             {
-                                cout << right << setw(70) << "**************** ADD STUDENT ****************" << endl;
-
-                                cout << "Enter Full Name: ";
-                                cin.ignore(1000, '\n');
-                                getline(cin, name[i]);
-
-                                while (true)
+                                if (name[i] == "NV" && reg_no[i] == "NV" && marks[i] == -1)
                                 {
-                                    bool is_found = false; // To check that enterered RegNO already exists or not
+                                    add_student_banner();
+                                    cout << "Enter Full Name: ";
+                                    cin.ignore(1000, '\n');
+                                    getline(cin, name[i]);
 
-                                    cout << "Enter Registration Number: ";
-                                    cin >> reg_No;
-
-                                    for (int j = 0; j < i; j++)
+                                    while (true)
                                     {
-                                        if (reg_no[j] == reg_No)
+                                        bool is_found = false; // To check that enterered RegNO already exists or not
+
+                                        cout << "Enter Registration Number: ";
+                                        cin >> reg_No;
+
+                                        for (int j = 0; j < i; j++)
                                         {
-                                            cout << endl;
-                                            cout << "Student with that Registration Number already Exists" << endl;
-                                            is_found = true;
+                                            if (reg_no[j] == reg_No)
+                                            {
+                                                cout << endl;
+                                                cout << "Student with that Registration Number already Exists" << endl;
+                                                is_found = true;
+                                                break;
+                                            }
+                                        }
+                                        if (!is_found)
+                                        {
+                                            reg_no[i] = reg_No;
                                             break;
                                         }
                                     }
-                                    if (!is_found)
-                                    {
-                                        reg_no[i] = reg_No;
-                                        break;
-                                    }
-                                }
 
-                                while (true)
+                                    while (true)
+                                    {
+                                        cout << "Enter Marks(Out of 100): ";
+                                        cin >> Marks;
+
+                                        if (Marks > -1 and Marks <= 100)
+                                        {
+                                            marks[i] = Marks;
+                                            cout << endl;
+                                            cout << right << setw(70) << "******** Student is Added Succesfully ********" << endl;
+                                            cout << endl;
+                                            break;
+                                        }
+                                        else
+                                        {
+                                            cout << endl;
+                                            cout << "Marks Should Be in a Range (0 to 100) " << endl;
+                                        }
+                                    }
+
+                                    added = true;
+                                    break;
+                                }
+                            }
+                            if (added == false)
+                            {
+                                cout << "Memory is Full. Student cannot be Added" << endl;
+                            }
+                        }
+
+                        // update Record of a student
+                        else if (choice == "2")
+                        {
+                            string regNo, new_regNo, new_name;
+                            int new_marks;
+                            bool edit = false;
+
+                            cout << right << setw(70) << "**************** UPDATE RECORD ****************" << endl;
+                            cout << "Enter Registration Number to Search: ";
+                            cin >> regNo;
+
+                            for (int i = 0; i < 100; i++)
+                            {
+                                if (reg_no[i] == regNo)
                                 {
-                                    cout << "Enter Marks(Out of 100): ";
-                                    cin >> Marks;
+                                    cout << endl;
+                                    cout << " ---------------------------------------- " << endl;
+                                    cout << " ------------ STUDENT RECORD ------------ " << endl;
+                                    cout << " ---------------------------------------- " << endl;
+                                    cout << " Student Name: " << name[i] << endl;
+                                    cout << " Student Marks: " << marks[i] << endl;
+                                    cout << endl;
 
-                                    if (Marks > -1 and Marks <= 100)
-                                    {
-                                        marks[i] = Marks;
-                                        cout << endl;
-                                        cout << right << setw(70) << "******** Student is Added Succesfully ********" << endl;
-                                        cout << endl;
-                                        break;
-                                    }
-                                    else
-                                    {
-                                        cout << endl;
-                                        cout << "Marks Should Be in a Range (0 to 100) " << endl;
-                                    }
+                                    cout << "Enter New Name to Update: ";
+                                    cin >> new_name;
+
+                                    name[i] = new_name;
+
+                                    cout << "Enter Student New Marks: ";
+                                    cin >> new_marks;
+
+                                    marks[i] = new_marks;
+
+                                    cout << right << setw(70) << "**************** UPDATED SUCCESSFULLY****************";
+                                    edit = true;
+                                    break;
                                 }
-
-                                added = true;
-                                break;
                             }
-                        }
-                        if (added == false)
-                        {
-                            cout << "Memory is Full. Student cannot be Added" << endl;
-                        }
-                    }
 
-                    // update Record of a student
-                    else if (choice == "2")
-                    {
-                        string regNo, new_regNo, new_name;
-                        int new_marks;
-                        bool edit = false;
-
-                        cout << right << setw(70) << "**************** UPDATE RECORD ****************" << endl;
-                        cout << "Enter Registration Number to Search: ";
-                        cin >> regNo;
-
-                        for (int i = 0; i < 100; i++)
-                        {
-                            if (reg_no[i] == regNo)
+                            if (!edit)
                             {
-                                cout << endl;
-                                cout << " ---------------------------------------- " << endl;
-                                cout << " ------------ STUDENT RECORD ------------ " << endl;
-                                cout << " ---------------------------------------- " << endl;
-                                cout << " Student Name: " << name[i] << endl;
-                                cout << " Student Marks: " << marks[i] << endl;
-                                cout << endl;
-
-                                cout << "Enter New Name to Update: ";
-                                cin >> new_name;
-
-                                name[i] = new_name;
-
-                                cout << "Enter Student New Marks: ";
-                                cin >> new_marks;
-
-                                marks[i] = new_marks;
-
-                                cout << right << setw(70) << "**************** UPDATED SUCCESSFULLY****************";
-                                edit = true;
-                                break;
+                                cout << "\nSorry!No Student Exists with that Registration Number." << endl;
                             }
                         }
 
-                        if (!edit)
+                        // Delete Student Record
+                        else if (choice == "3")
                         {
-                            cout << "\nSorry!No Student Exists with that Registration Number." << endl;
-                        }
-                    }
+                            bool found = false;
+                            string Reg_no;
 
-                    // Delete Student Record
-                    else if (choice == "3")
-                    {
-                        bool found = false;
-                        string Reg_no;
+                            cout << right << setw(70) << "**************** DELETE STUDENT ****************" << endl;
 
-                        cout << right << setw(70) << "**************** DELETE STUDENT ****************" << endl;
+                            cout << "Enter Registration Number: ";
+                            cin >> Reg_no;
 
-                        cout << "Enter Registration Number: ";
-                        cin >> Reg_no;
-
-                        for (int i = 0; i < 100; i++)
-                        {
-                            if (reg_no[i] == Reg_no)
+                            for (int i = 0; i < 100; i++)
                             {
-                                cout << endl;
-                                cout << " ---------------------------------------- " << endl;
-                                cout << " ------------ STUDENT RECORD ------------ " << endl;
-                                cout << " ---------------------------------------- " << endl;
-                                cout << " Student Name: " << name[i] << endl;
-                                cout << " Student Marks: " << marks[i] << endl;
-                                cout << endl;
-                                cout << "Press any key to Delete Record....";
-                                cout << endl;
+                                if (reg_no[i] == Reg_no)
+                                {
+                                    cout << endl;
+                                    cout << " ---------------------------------------- " << endl;
+                                    cout << " ------------ STUDENT RECORD ------------ " << endl;
+                                    cout << " ---------------------------------------- " << endl;
+                                    cout << " Student Name: " << name[i] << endl;
+                                    cout << " Student Marks: " << marks[i] << endl;
+                                    cout << endl;
+                                    cout << "Press any key to Delete Record....";
+                                    cout << endl;
 
-                                getch();
+                                    getch();
 
-                                name[i] = "NV";
-                                reg_no[i] = "NV";
-                                marks[i] = -1;
-                                cout << "Record is Deleted Succesfully.." << endl;
-                                found = true;
-                                break;
+                                    name[i] = "NV";
+                                    reg_no[i] = "NV";
+                                    marks[i] = -1;
+                                    cout << "Record is Deleted Succesfully.." << endl;
+                                    found = true;
+                                    break;
+                                }
                             }
-                        }
-                        if (!found)
-                        {
-                            cout << "Student Record Not Found..";
-                        }
-                    }
-
-                    // to Search Record
-                    else if (choice == "4")
-                    {
-                        bool is_found = false;
-                        string Reg_no;
-
-                        cout << "Enter Registration Number To Search: ";
-                        cin >> Reg_no;
-
-                        for (int i = 0; i < 100; i++)
-                        {
-                            if (reg_no[i] == Reg_no)
+                            if (!found)
                             {
-                                cout << endl;
-                                cout << " ---------------------------------------- " << endl;
-                                cout << " ------------ STUDENT RECORD ------------ " << endl;
-                                cout << " ---------------------------------------- " << endl;
-                                cout << " Student Name: " << name[i] << endl;
-                                cout << " Student Marks: " << marks[i] << endl;
-                                cout << endl;
-                                is_found = true;
-                                break;
+                                cout << "Student Record Not Found..";
                             }
                         }
-                        if (!is_found)
+
+                        // to Search Record
+                        else if (choice == "4")
                         {
-                            cout << "******** Record Not Found ********" << endl;
+                            bool is_found = false;
+                            string Reg_no;
+
+                            cout << "Enter Registration Number To Search: ";
+                            cin >> Reg_no;
+
+                            for (int i = 0; i < 100; i++)
+                            {
+                                if (reg_no[i] == Reg_no)
+                                {
+                                    cout << endl;
+                                    cout << " ---------------------------------------- " << endl;
+                                    cout << " ------------ STUDENT RECORD ------------ " << endl;
+                                    cout << " ---------------------------------------- " << endl;
+                                    cout << " Student Name: " << name[i] << endl;
+                                    cout << " Student Marks: " << marks[i] << endl;
+                                    cout << endl;
+                                    is_found = true;
+                                    break;
+                                }
+                            }
+                            if (!is_found)
+                            {
+                                cout << "******** Record Not Found ********" << endl;
+                                cout << endl;
+                            }
+                        }
+
+                        // List of all students with Grade
+                        else if (choice == "5")
+                        {
+                            bool is_found = false;
+
+                            for (int i = 0; i < 100; i++)
+                            {
+                                if (name[i] != "NV" && marks[i] != -1)
+                                {
+                                    student_list_banner();
+                                    cout << left << setw(15) << "Name" << right << setw(10) << "REG.No" << right << setw(10) << "Grade" << endl;
+                                    cout << endl;
+                                    break;
+                                }
+                            }
+                            for (int i = 0; i < 100; i++)
+                            {
+
+                                if (name[i] != "NV" && marks[i] != -1)
+                                {
+                                    char grade = grade_cal(marks[i]);
+                                    cout << left << setw(15) << name[i] << right << setw(10) << reg_no[i] << right << setw(10) << grade << endl;
+                                    is_found = true;
+                                }
+                            }
+                            if (!is_found)
+                            {
+                                cout << right << setw(70) << "****** No Student Exist in this System ******" << endl;
+                                cout << endl;
+                            }
+                        }
+
+                        // To Logout from the Admin dashboard
+                        else if (choice == "6")
+                        {
+                            cout << endl;
+                            cout << right << setw(70) << "******** You Have Been Logged Out ********" << endl;
+                            cout << endl;
+                            break;
+                        }
+                        // Wrong Input in a admin menu
+                        else
+                        {
+                            cout << endl;
+                            cout << right << setw(70) << "******** Incorrect Input ********" << endl;
                             cout << endl;
                         }
                     }
-
-                    // List of all students with Grade
-                    else if (choice == "5")
+                    if (!result)
                     {
-                        bool is_found = false;
-
-                        for (int i = 0; i < 100; i++)
-                        {
-                            if (name[i] != "NV" && marks[i] != -1)
-                            {
-                                cout << endl;
-                                cout << " ---------------------------------------------------------- " << endl;
-                                cout << " ------------- List of All Students with Grade ------------ " << endl;
-                                cout << " ---------------------------------------------------------- " << endl;
-                                cout << endl;
-                                cout << left << setw(15) << "Name" << right << setw(10) << "REG.No" << right << setw(10) << "Grade" << endl;
-                                cout << endl;
-                                break;
-                            }
-                        }
-                        for (int i = 0; i < 100; i++)
-                        {
-
-                            if (name[i] != "NV" && marks[i] != -1)
-                            {
-                                char grade = grade_cal(marks[i]);
-                                cout << left << setw(15) << name[i] << right << setw(10) << reg_no[i] << right << setw(10) << grade << endl;
-                                is_found = true;
-                            }
-                        }
-                        if (!is_found)
-                        {
-                            cout << right << setw(70) << "****** No Student Exist in this System ******" << endl;
-                            cout << endl;
-                        }
-                    }
-
-                    // To Logout from the Admin dashboard
-                    else if (choice == "6")
-                    {
-                        cout << endl;
-                        cout << right << setw(70) << "******** You Have Been Logged Out ********" << endl;
-                        cout << endl;
                         break;
                     }
-                    // Wrong Input in a admin menu
-                    else
+                }
+            }
+            // Log in in Instructor role
+            else if (choice == "2")
+            {
+                // Instructor Log IN
+                bool result = instructor_login(instructor_email, instructor_pass);
+
+                while (result) // To keep in a Instructor Dashboard Untill enters 6
+                {
+                    if (result)
                     {
-                        cout << endl;
-                        cout << right << setw(70) << "******** Incorrect Input ********" << endl;
-                        cout << endl;
+                        string choice = instructor_menu();
+
+                        // View All Students
+                        if (choice == "1")
+                        {
+                            bool is_found = false;
+
+                            for (int i = 0; i < 100; i++)
+                            {
+                                if (name[i] != "NV" && marks[i] != -1)
+                                {
+                                    student_list_banner();
+                                    cout << left << setw(15) << "Name" << right << setw(10) << "Reg.No" << right << setw(10) << "Grade" << endl;
+                                    cout << endl;
+                                    break;
+                                }
+                            }
+                            for (int i = 0; i < 100; i++)
+                            {
+
+                                if (name[i] != "NV" && marks[i] != -1)
+                                {
+                                    char grade = grade_cal(marks[i]);
+                                    cout << left << setw(15) << name[i] << right << setw(10) << reg_no[i] << right << setw(10) << grade << endl;
+                                    is_found = true;
+                                }
+                            }
+                            if (!is_found)
+                            {
+                                cout << right << setw(70) << "****** No Student Exist in this System ******" << endl;
+                                cout << endl;
+                            }
+                        }
+                        // Search Student
+                        else if (choice == "2")
+                        {
+                            bool is_found = false;
+                            string Reg_no;
+
+                            cout << "Enter Registration Number To Search: ";
+                            cin >> Reg_no;
+
+                            for (int i = 0; i < 100; i++)
+                            {
+                                if (reg_no[i] == Reg_no)
+                                {
+                                    student_record_banner();
+                                    cout << " Student Name: " << name[i] << endl;
+                                    cout << " Student Marks: " << marks[i] << endl;
+                                    cout << endl;
+                                    is_found = true;
+                                    break;
+                                }
+                            }
+                            if (!is_found)
+                            {
+                                cout << "******** Record Not Found ********" << endl;
+                                cout << endl;
+                            }
+                        }
+
+                        // Update Student Marks
+                        else if (choice == "3")
+                        {
+                            string regNo, new_regNo, new_name;
+                            int new_marks;
+                            bool edit = false;
+
+                            update_record_banner();
+                            cout << "Enter Registration Number to Search: ";
+                            cin >> regNo;
+
+                            for (int i = 0; i < 100; i++)
+                            {
+                                if (reg_no[i] == regNo)
+                                {
+                                    cout << endl;
+                                    cout << " ---------------------------------------- " << endl;
+                                    cout << " ------------ STUDENT RECORD ------------ " << endl;
+                                    cout << " ---------------------------------------- " << endl;
+                                    cout << " Student Name: " << name[i] << endl;
+                                    cout << " Student Marks: " << marks[i] << endl;
+                                    cout << endl;
+
+                                    cout << "Enter New Name to Update: ";
+                                    cin >> new_name;
+
+                                    name[i] = new_name;
+
+                                    cout << "Enter Student New Marks: ";
+                                    cin >> new_marks;
+
+                                    marks[i] = new_marks;
+
+                                    cout << right << setw(70) << "**************** UPDATED SUCCESSFULLY****************";
+                                    edit = true;
+                                    break;
+                                }
+                            }
+
+                            if (!edit)
+                            {
+                                cout << "\nSorry!No Student Exists with that Registration Number." << endl;
+                                cout << endl;
+                            }
+                        }
+
+                        // View Student Grade
+                        else if (choice == "4")
+                        {
+                            string RegNo;
+                            bool is_found = false;
+
+                            cout << " ------------------------------------------- " << endl;
+                            cout << " --------------   Students  Grade ---------- " << endl;
+                            cout << " ------------------------------------------- " << endl;
+                            cout << endl;
+
+                            cout << "Enter Student Registration Number to Search: ";
+                            cin >> RegNo;
+
+                            for (int i = 0; i < 100; i++)
+                            {
+                                if (RegNo == reg_no[i])
+                                {
+                                    cout << endl;
+                                    cout << left << setw(15) << "Name" << right << setw(10) << "Grade" << endl;
+                                    cout << endl;
+
+                                    cout << left << setw(15) << name[i] << right << setw(10) << grade_cal(marks[i]) << endl;
+                                    is_found = true;
+                                    break;
+                                }
+                            }
+
+                            if (!is_found)
+                            {
+                                cout << right << setw(70) << "****** No Student Exist in this System ******" << endl;
+                                cout << endl;
+                            }
+                        }
+
+                        // View Class Statistics
+                        else if (choice == "5")
+                        {
+
+                            float avg_marks = 0;
+                            float total_marks = 0;
+                            float total_obt_Marks = 0;
+                            float percentage;
+                            int highest_marks = 0;
+                            int lowest_marks = 100;
+
+                            string choice;
+
+                            while (true)
+                            {
+                                string choice = class_statistics_dashboard();
+
+                                if (choice == "1") // Total students
+                                {
+                                    cout << right << setw(70) << "**************** TOTAL STUDENTS ****************" << endl;
+
+                                    for (int i = 0; i < 100; i++)
+                                    {
+                                        if (name[i] != "NV" && marks[i] != -1 && reg_no[i] != "NV")
+                                        {
+                                            std_count += 1;
+                                        }
+                                    }
+                                    cout << "Number of Students in a System: " << std_count << endl;
+                                    cout << endl;
+                                }
+
+                                else if (choice == "2") // Average Marks of a class
+                                {
+                                    cout << right << setw(70) << "**************** Average Marks ****************" << endl;
+
+                                    for (int i = 0; i < 100; i++) // To calculate Total Marks
+                                    {
+                                        if (marks[i] != -1)
+                                        {
+                                            avg_marks += marks[i];
+                                        }
+                                    }
+
+                                    avg_marks /= std_count;
+
+                                    cout << "Average Marks: " << avg_marks << endl;
+                                }
+
+                                else if (choice == "3") // Overall percentage
+                                {
+                                    cout << right << setw(70) << "**************** Overall Percentage ****************" << endl;
+
+                                    for (int i = 0; i < 100; i++) // Calculate Total Marks of all students
+                                    {
+                                        if (marks[i] != -1)
+                                        {
+                                            total_marks += 100;
+                                            total_obt_Marks += marks[i];
+                                        }
+                                    }
+
+                                    percentage = (total_obt_Marks / total_marks) * 100.0;
+
+                                    cout << "Overall Percentage: " << percentage << "%" << endl;
+                                }
+
+                                else if (choice == "4") // Highest Marks In Class
+                                {
+                                    string Name;
+                                    cout << right << setw(70) << "**************** Highest Marks ****************" << endl;
+                                    cout << endl;
+
+                                    for (int i = 0; i < 100; i++)
+                                    {
+                                        if (marks[i] != -1 && name[i] != "NV" && reg_no[i] != "NV")
+                                        {
+                                            if (marks[i] > highest_marks)
+                                            {
+                                                highest_marks = marks[i];
+                                                Name = name[i];
+                                            }
+                                        }
+                                    }
+                                    cout << left << setw(15) << "Name" << right << setw(10) << "Highest Marks" << endl;
+
+                                    cout << left << setw(15) << Name << right << setw(10) << highest_marks << endl;
+                                }
+
+                                else if (choice == "5") // Lowest Marks in a class
+                                {
+                                    string Name;
+                                    cout << right << setw(70) << "**************** Lowest Marks ****************" << endl;
+                                    cout << endl;
+
+                                    for (int i = 0; i < 100; i++)
+                                    {
+                                        if (marks[i] != -1 && name[i] != "NV")
+                                        {
+                                            if (marks[i] < lowest_marks)
+                                            {
+                                                lowest_marks = marks[i];
+                                                Name = name[i];
+                                            }
+                                        }
+                                    }
+                                    cout << left << setw(15) << "Name" << right << setw(10) << "Lowest Marks" << endl;
+
+                                    cout << left << setw(15) << Name << right << setw(10) << lowest_marks << endl;
+                                }
+
+                                else if (choice == "6")
+                                {
+                                    cout << endl;
+                                    cout << "**************** You have Exited from the Class Statistics ****************" << endl;
+                                    break;
+                                }
+                                else
+                                {
+                                    cout << "Invalid Input" << endl;
+                                }
+                            }
+                        }
+
+                        else if (choice == "6")
+                        {
+
+                            cout << endl;
+                            cout << right << setw(70) << "******** You Have Been Logged Out ********" << endl;
+                            cout << endl;
+                            break;
+                        }
+                        else
+                        {
+                            cout << endl;
+                            cout << right << setw(70) << "******** Incorrect Input ********" << endl;
+                            cout << endl;
+                        }
+                    }
+
+                    if (!result)
+                    {
+                        break;
                     }
                 }
-                if (!result)
+            }
+
+            // Log In to a Student role
+            else if (choice == "3")
+            {
+                bool result = student_login(student_email, student_pass);
+
+                while (result)
                 {
+                    if (result)
+                    {
+                        string choice = student_menu();
+                    }
+
+                    // When Login Fails
+                    if (!result)
+                    {
+                        break;
+                    }
+                }
+            }
+
+            // Exit from role Menus
+            else if (choice == "4")
+            {
+                cout << endl;
+                cout << right << setw(90) << "************** You Have Been Exited From The Role Menu ***************" << endl;
+                cout << endl;
+                authentification_menu();
+            }
+
+            // Invalid Role Selection
+            else
+            {
+                cout << endl;
+                cout << right << setw(70) << "************** Invalid Input ***************" << endl;
+                cout << endl;
+            }
+        }
+        // Sign Up
+        else if (result == "2")
+        {
+            bool signup_result = false;
+
+            while (true) // to keep in a sign up
+            {
+                string choice = role_menu();
+                // admin sign up
+                if (choice == "1")
+                {
+                    admin_signup_banner();
+
+                    const int admin_size = 5;
+                    signup_result = signup(admin_email, admin_pass, admin_size, "admin.txt");
+                }
+
+                // instructor sign up
+                else if (choice == "2")
+                {
+                    instructor_signup_banner();
+
+                    const int instruct_size = 10;
+                    signup_result = signup(instructor_email, instructor_pass, instruct_size, "instructor.txt");
+                }
+
+                // Student sign Up
+                else if (choice == "3")
+                {
+                    student_signup_banner();
+                    const int student_size = 10;
+                    signup_result = signup(student_email, student_pass, student_size, "student.txt");
+                }
+
+                // exit from the sign up menu
+                else if (choice == "4")
+                {
+                    cout << endl;
+                    cout << right << setw(70) << "******** Exiting Sign Up Menu ********" << endl;
+                    cout << endl;
                     break;
                 }
-            }
-        }
 
-        // Instructor Role
-        else if (choice == "2")
-        {
-            // Instructor Login Banner
-            instructor_login_banner();
-
-            string email, pass;
-            bool result = instructor_login(email, pass);
-
-            while (true) // To keep in a Instructor Dashboard Untill enters 6
-            {
-                if (result)
+                else
                 {
-                    string choice = instructor_dashboard();
+                    cout << endl;
+                    cout << right << setw(70) << "******** Incorrect Input ********" << endl;
+                    cout << endl;
+                }
 
-                    // View All Students
-                    if (choice == "1")
+                // Common result handling
+                if (choice == "1" || choice == "2" || choice == "3")
+                {
+                    if (signup_result)
                     {
-                        bool is_found = false;
-
-                        for (int i = 0; i < 100; i++)
-                        {
-                            if (name[i] != "NV" && marks[i] != -1)
-                            {
-                                cout << endl;
-                                cout << " ---------------------------------------------------------- " << endl;
-                                cout << " ------------ List of All Students with Grade: ------------ " << endl;
-                                cout << " ---------------------------------------------------------- " << endl;
-                                cout << endl;
-                                cout << left << setw(15) << "Name" << right << setw(10) << "Reg.No" << right << setw(10) << "Grade" << endl;
-                                cout << endl;
-                                break;
-                            }
-                        }
-                        for (int i = 0; i < 100; i++)
-                        {
-
-                            if (name[i] != "NV" && marks[i] != -1)
-                            {
-                                char grade = grade_cal(marks[i]);
-                                cout << left << setw(15) << name[i] << right << setw(10) << reg_no[i] << right << setw(10) << grade << endl;
-                                is_found = true;
-                            }
-                        }
-                        if (!is_found)
-                        {
-                            cout << right << setw(70) << "****** No Student Exist in this System ******" << endl;
-                            cout << endl;
-                        }
-                    }
-
-                    // Search Student
-                    else if (choice == "2")
-                    {
-                        bool is_found = false;
-                        string Reg_no;
-
-                        cout << "Enter Registration Number To Search: ";
-                        cin >> Reg_no;
-
-                        for (int i = 0; i < 100; i++)
-                        {
-                            if (reg_no[i] == Reg_no)
-                            {
-                                cout << endl;
-                                cout << " ---------------------------------------- " << endl;
-                                cout << " ------------ STUDENT RECORD ------------ " << endl;
-                                cout << " ---------------------------------------- " << endl;
-                                cout << " Student Name: " << name[i] << endl;
-                                cout << " Student Marks: " << marks[i] << endl;
-                                cout << endl;
-                                is_found = true;
-                                break;
-                            }
-                        }
-                        if (!is_found)
-                        {
-                            cout << "******** Record Not Found ********" << endl;
-                            cout << endl;
-                        }
-                    }
-
-                    // Update Student Marks
-                    else if (choice == "3")
-                    {
-                        string regNo, new_regNo, new_name;
-                        int new_marks;
-                        bool edit = false;
-
-                        cout << right << setw(70) << "**************** UPDATE RECORD ****************" << endl;
-                        cout << "Enter Registration Number to Search: ";
-                        cin >> regNo;
-
-                        for (int i = 0; i < 100; i++)
-                        {
-                            if (reg_no[i] == regNo)
-                            {
-                                cout << endl;
-                                cout << " ---------------------------------------- " << endl;
-                                cout << " ------------ STUDENT RECORD ------------ " << endl;
-                                cout << " ---------------------------------------- " << endl;
-                                cout << " Student Name: " << name[i] << endl;
-                                cout << " Student Marks: " << marks[i] << endl;
-                                cout << endl;
-
-                                cout << "Enter New Name to Update: ";
-                                cin >> new_name;
-
-                                name[i] = new_name;
-
-                                cout << "Enter Student New Marks: ";
-                                cin >> new_marks;
-
-                                marks[i] = new_marks;
-
-                                cout << right << setw(70) << "**************** UPDATED SUCCESSFULLY****************";
-                                edit = true;
-                                break;
-                            }
-                        }
-
-                        if (!edit)
-                        {
-                            cout << "\nSorry!No Student Exists with that Registration Number." << endl;
-                        }
-                    }
-
-                    // View Student Grade
-                    else if (choice == "4")
-                    {
-                        string RegNo;
-                        bool is_found = false;
-
-                        cout << " ------------------------------------------- " << endl;
-                        cout << " --------------   Students  Grade ---------- " << endl;
-                        cout << " ------------------------------------------- " << endl;
                         cout << endl;
-
-                        cout << "Enter Student Registration Number to Search: ";
-                        cin >> RegNo;
-
-                        for (int i = 0; i < 100; i++)
-                        {
-                            if (RegNo == reg_no[i])
-                            {
-                                cout << endl;
-                                cout << left << setw(15) << "Name" << right << setw(10) << "Grade" << endl;
-                                cout << endl;
-
-                                cout << left << setw(15) << name[i] << right << setw(10) << grade_cal(marks[i]) << endl;
-                                is_found = true;
-                                break;
-                            }
-                        }
-
-                        if (!is_found)
-                        {
-                            cout << right << setw(70) << "****** No Student Exist in this System ******" << endl;
-                            cout << endl;
-                        }
-                    }
-
-                    // View Class Statistics
-                    else if (choice == "5")
-                    {
-
-                        float avg_marks = 0;
-                        float total_marks = 0;
-                        float total_obt_Marks = 0;
-                        float percentage;
-                        int highest_marks = 0;
-                        int lowest_marks = 100;
-
-                        string choice;
-
-                        while (true)
-                        {
-                            string choice = class_statistics_dashboard();
-
-                            if (choice == "1") // Total students
-                            {
-                                cout << right << setw(70) << "**************** TOTAL STUDENTS ****************" << endl;
-
-                                for (int i = 0; i < 100; i++)
-                                {
-                                    if (name[i] != "NV" && marks[i] != -1 && reg_no[i] != "NV")
-                                    {
-                                        std_count += 1;
-                                    }
-                                }
-                                cout << "Number of Students in a System: " << std_count << endl;
-                                cout << endl;
-                            }
-
-                            else if (choice == "2") // Average Marks of a class
-                            {
-                                cout << right << setw(70) << "**************** Average Marks ****************" << endl;
-
-                                for (int i = 0; i < 100; i++) // To calculate Total Marks
-                                {
-                                    if (marks[i] != -1)
-                                    {
-                                        avg_marks += marks[i];
-                                    }
-                                }
-
-                                avg_marks /= std_count;
-
-                                cout << "Average Marks: " << avg_marks << endl;
-                            }
-
-                            else if (choice == "3") // Overall percentage
-                            {
-                                cout << right << setw(70) << "**************** Overall Percentage ****************" << endl;
-
-                                for (int i = 0; i < 100; i++) // Calculate Total Marks of all students
-                                {
-                                    if (marks[i] != -1)
-                                    {
-                                        total_marks += 100;
-                                        total_obt_Marks += marks[i];
-                                    }
-                                }
-
-                                percentage = (total_obt_Marks / total_marks) * 100.0;
-
-                                cout << "Overall Percentage: " << percentage << "%" << endl;
-                            }
-
-                            else if (choice == "4") // Highest Marks In Class
-                            {
-                                string Name;
-                                cout << right << setw(70) << "**************** Highest Marks ****************" << endl;
-                                cout << endl;
-
-                                for (int i = 0; i < 100; i++)
-                                {
-                                    if (marks[i] != -1 && name[i] != "NV" && reg_no[i] != "NV")
-                                    {
-                                        if (marks[i] > highest_marks)
-                                        {
-                                            highest_marks = marks[i];
-                                            Name = name[i];
-                                        }
-                                    }
-                                }
-                                cout << left << setw(15) << "Name" << right << setw(10) << "Highest Marks" << endl;
-
-                                cout << left << setw(15) << Name << right << setw(10) << highest_marks << endl;
-                            }
-
-                            else if (choice == "5") // Lowest Marks in a class
-                            {
-                                string Name;
-                                cout << right << setw(70) << "**************** Lowest Marks ****************" << endl;
-                                cout << endl;
-
-                                for (int i = 0; i < 100; i++)
-                                {
-                                    if (marks[i] != -1 && name[i] != "NV")
-                                    {
-                                        if (marks[i] < lowest_marks)
-                                        {
-                                            lowest_marks = marks[i];
-                                            Name = name[i];
-                                        }
-                                    }
-                                }
-                                cout << left << setw(15) << "Name" << right << setw(10) << "Lowest Marks" << endl;
-
-                                cout << left << setw(15) << Name << right << setw(10) << lowest_marks << endl;
-                            }
-
-                            else if (choice == "6")
-                            {
-                                cout << endl;
-                                cout << "**************** You have Exited from the Class Statistics ****************" << endl;
-                                break;
-                            }
-                            else
-                            {
-                                cout << "Invalid Input" << endl;
-                            }
-                        }
-                    }
-
-                    else if (choice == "6")
-                    {
-
-                        cout << endl;
-                        cout << right << setw(70) << "******** You Have Been Logged Out ********" << endl;
-                        cout << endl;
+                        cout << right << setw(70) << "******** You have Successfully Signed Up ********" << endl;
                         break;
                     }
                     else
                     {
-                        cout << endl;
-                        cout << right << setw(70) << "******** Incorrect Input ********" << endl;
-                        cout << endl;
+                        cout << "Sign Up Failed! No Space Available.";
                     }
                 }
             }
-
-            if (!result)
-            {
-                cout << endl;
-                cout << right << setw(70) << "******** Incorrect Login Attempts ********" << endl;
-                cout << endl;
-                cout << right << setw(70) << "******** You Have Been Logged Out From The Admin Menu ********" << endl;
-
-                role_menu();
-            }
         }
 
-        // Student dashboard
-        else if (choice == "3")
+        // Exit
+        else if (result == "3")
         {
-            student_login_banner();
-
-            string email, pass;
-            bool result = instructor_login(email, pass);
-
-            if (!result)
-            {
-                return 0;
-            }
-            student_login(email, pass);
-        }
-
-        // Exit from the Program
-        else if (choice == "4")
-        {
-            cout << right << setw(70) << "************** The Program is Closed ***************" << endl;
+            cout << endl;
+            cout << right << setw(90) << "************** The Program Is Closed Successfully ***************" << endl;
             return 0;
         }
 
-        // Input Validation in a role Selection
+        // Invalid Input In authentification
         else
         {
             cout << endl;
-            cout << right << setw(70) << "************** Incorrect Input ***************" << endl;
+            cout << right << setw(70) << "************** Invalid Input ***************" << endl;
             cout << endl;
         }
     }

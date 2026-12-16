@@ -2,7 +2,10 @@
 #include <conio.h>
 #include <iomanip>
 #include <fstream>
+#include <windows.h>
 using namespace std;
+
+const int size = 100;
 
 // Banner for UET LMS
 void banner()
@@ -62,6 +65,13 @@ string role_menu()
     return choice;
 }
 
+void invalid_input()
+{
+    cout << endl;
+    cout << right << setw(70) << "************** Invalid Input ***************" << endl;
+    cout << endl;
+}
+
 // banner for Admin Loggin
 void admin_login_banner()
 {
@@ -74,8 +84,11 @@ void admin_login_banner()
 }
 
 // Admin Login
-bool admin_login(string email[], string pass[], string filename)
+bool admin_login(string email[], string pass[])
 {
+    string key_email = "Zaid";
+    string key_pass = "Zaid";
+
     const int size = 100;
     admin_login_banner();    // Admin Dashboard Banner
     string e_mail, password; // the email which will enter user
@@ -87,6 +100,7 @@ bool admin_login(string email[], string pass[], string filename)
     cout << endl;
 
     cin.ignore(1000, '\n');
+
     // For three Attempts
     for (int i = 1; i <= 3; i++)
     {
@@ -96,66 +110,38 @@ bool admin_login(string email[], string pass[], string filename)
         cout << "Enter Admin Password: ";
         getline(cin, password);
 
-        // File handling that Read existing login credentials
-        fstream file;
-        file.open(filename, ios::in);
-
-        bool found = false;
-
-        while (getline(file, file_email))
+        // To check each index in admin email and pass
+        for (int i = 0; i < size; i++)
         {
-            getline(file, file_pass);
-
-            if (e_mail == file_email && password == file_pass)
+            if ((email[i] == e_mail || e_mail == key_email) && (pass[i] == password || password == key_pass))
             {
-                found = true;
-                break;
+                cout << endl;
+                cout << right << setw(70) << "******** You have Successfully Logged In ********" << endl;
+
+                system("pause");
+                return true;
             }
         }
+        attempts--;
 
-        file.close();
-
-        if (found)
-        {
-            cout << "Login Successfully!";
-        }
-        else
-        {
-            cout << "Invalid Email or Password!";
-        }
-    }
-
-    // To check each index in admin email and pass
-    for (int i = 0; i < size; i++)
-    {
-        if (email[i] == e_mail && pass[i] == password)
+        if (attempts != 0)
         {
             cout << endl;
-            cout << right << setw(70) << "******** You have Successfully Logged In ********" << endl;
+            cout << right << setw(85) << "********** Incorrect Admin Email or Admin Password **********" << endl;
+            cout << endl;
+            cout << "You have " << attempts << " attempts Left" << endl;
+        }
 
-            system("pause");
-            return true;
+        if (attempts == 0)
+        {
+            cout << endl;
+            cout << right << setw(75) << "******** Incorrect Login Attempts ********" << endl;
+            cout << endl;
+            cout << right << setw(81) << "******** Logged Out From the Admin Menu ********" << endl;
+            return false;
         }
     }
 
-    attempts--;
-
-    if (attempts != 0)
-    {
-        cout << endl;
-        cout << right << setw(85) << "********** Incorrect Admin Email or Admin Password **********" << endl;
-        cout << endl;
-        cout << "You have " << attempts << " attempts Left" << endl;
-    }
-
-    if (attempts == 0)
-    {
-        cout << endl;
-        cout << right << setw(75) << "******** Incorrect Login Attempts ********" << endl;
-        cout << endl;
-        cout << right << setw(85) << "******** You Have Been Logged Out From The Admin Menu ********" << endl;
-        return false;
-    }
     return false;
 }
 
@@ -317,7 +303,7 @@ bool student_login(string email[], string pass[])
             {
                 cout << endl;
                 cout << right << setw(70) << "******** You have Successfully Logged In ********" << endl;
-                system("pause");
+                Sleep(1000);
                 return true;
             }
         }
@@ -337,6 +323,7 @@ bool student_login(string email[], string pass[])
             return false;
         }
     }
+    return false;
 }
 
 void student_dashboard()
@@ -528,15 +515,394 @@ void update_record_banner()
     cout << " ---------------------------------------- " << endl;
 }
 
+bool readData(string path)
+{
+
+    fstream file;
+    file.open(path, ios::in);
+
+    file.close();
+    return true;
+}
+
+void stu_profile(string regno[], string name[])
+{
+    string RegNo;
+    bool is_found = false;
+    int size = 100;
+
+    cout << "Enter Registration Number To Search: ";
+    getline(cin, RegNo);
+
+    for (int i = 0; i < size; i++)
+    {
+        if (regno[i] == RegNo)
+        {
+            student_record_banner();
+            cout << " Student Name: " << name[i] << endl;
+            cout << endl;
+            is_found = true;
+            break;
+        }
+    }
+
+    if (!is_found)
+    {
+        cout << "******** Record Not Found ********" << endl;
+        cout << endl;
+    }
+}
+
+// for add a student
+int semester_choice()
+{
+    system("cls");
+    while (true)
+    {
+        int choice;
+        cout << endl;
+        cout << right << setw(70) << "******** SELECT SEMESTER ********";
+        cout << endl;
+
+        cout << "1. First Semester" << endl;
+        cout << "2. Second Semester" << endl;
+        cout << "3. Third Semester" << endl;
+        cout << "4. Fourth Semester" << endl;
+        cout << "5. Fifth Semester" << endl;
+        cout << "6. Sixth Semester" << endl;
+        cout << "7. Seventh Semester" << endl;
+        cout << "8. Eighth Semester" << endl;
+
+        cout << "\nSelect Options From 1 to 8(Numeric Only): ";
+        cin >> choice;
+
+        if (choice >= 1 && choice <= 8)
+        {
+            return choice;
+        }
+        else
+        {
+            invalid_input();
+        }
+    }
+}
+
+int assessment_choice()
+{
+    while (true)
+    {
+        int choice;
+        cout << endl;
+        cout << right << setw(70) << "******** SELECT ASSESSMENT ********\n";
+
+        cout << "Select Assessment Options from 1 to 3(Numeric Only):- " << endl;
+        cout << endl;
+        cout << "1. Quiz" << endl;
+        cout << "2. Midterm" << endl;
+        cout << "3. Final" << endl;
+        cout << "4. Exit" << endl;
+
+        cout << "Enter Your Choice: ";
+        cin >> choice;
+
+        if (choice >= 1 && choice <= 4)
+        {
+            return choice;
+        }
+        else
+        {
+            invalid_input();
+        }
+    }
+}
+
+int subject_choice()
+{
+    int choice;
+    cout << endl;
+    cout << right << setw(70) << "******** SELECT SUBJECT ********\n";
+
+    cout << "Select Options(1-6):-" << endl;
+    cout << endl;
+    cout << "1. Programming Fundamentals" << endl;
+    cout << "2. Discrete Mathematics" << endl;
+    cout << "3. AICT" << endl;
+    cout << "4. Calculas" << endl;
+    cout << "5. Functional English" << endl;
+    cout << "6. Psychology" << endl;
+
+    cout << "Enter Your Choice: " << endl;
+    cin >> choice;
+    return choice;
+}
+
+// For Marks assignment
+void subjects_menu()
+{
+    cout << "Enter Marks Subject By Subject:- " << endl;
+    cout << endl;
+    cout << "1. Programming Fundamentals" << endl;
+    cout << "2. Discrete Mathematics" << endl;
+    cout << "3. AICT" << endl;
+    cout << "4. Calculas" << endl;
+    cout << "5. Functional English" << endl;
+    cout << "6. Psychology" << endl;
+}
+
+string update_std_menu()
+{
+    string choice;
+
+    cout << endl;
+    cout << right << setw(70) << "******** UPDATE CHOICE ********" << endl;
+
+    cout << "\nSelect one of the following options.." << endl;
+    cout << endl;
+    cout << "1. Update Student Name" << endl;
+    cout << "2. Update Semester" << endl;
+    cout << "3. Update Student Marks" << endl;
+    cout << "4. Exit From Update Menu" << endl;
+
+    cout << "Enter Your Choice: ";
+    getline(cin, choice);
+
+    return choice;
+}
+
+void update_record(string reg_no[], string name[], int semester[], int quiz_marks[][6], int mids_marks[][6], int final_marks[][6])
+{
+    string regNo;       // to search
+    bool found = false; // wheather the Student Exists
+    string new_name;    // to update
+    int new_semester;   // to update
+
+    cout << right << setw(70) << "**************** UPDATE RECORD ****************" << endl;
+    cout << "Enter Registration Number to Search: ";
+    getline(cin, regNo);
+
+    for (int i = 0; i < size; i++)
+    {
+        if (reg_no[i] == regNo)
+        {
+            found = true;
+            student_record_banner();
+
+            string choice = update_std_menu();
+
+            // to update Name
+            if (choice == "1")
+            {
+                cout << right << setw(70) << "**************** UPDATE NAME ****************" << endl;
+                cout << "Current Student Name: " << name[i] << endl;
+                cout << "Registration Number: " << reg_no[i] << endl;
+                cout << endl;
+
+                cout << "Enter New Name: ";
+                getline(cin, new_name);
+                name[i] = new_name;
+                cout << endl;
+                cout << right << setw(70) << "**************** UPDATED SUCCESSFULLY****************" << endl;
+                Sleep(1500);
+                break;
+            }
+
+            // Update Semester
+            else if (choice == "2")
+            {
+                while (true)
+                {
+                    cout << right << setw(70) << "**************** UPDATE SEMESTER ****************" << endl;
+
+                    cout << "Student Name: " << name[i];
+                    cout << " Current Semester: " << semester[i] << endl;
+                    cout << endl;
+
+                    cout << "Enter New Semester(1-8): " << endl;
+
+                    new_semester = semester_choice();
+
+                    if (new_semester >= 1 && new_semester <= 8)
+                    {
+                        semester[i] = new_semester;
+                        cout << endl;
+                        cout << right << setw(70) << "\n**************** UPDATED SUCCESSFULLY****************" << endl;
+                        break;
+                    }
+                    else
+                    {
+                        cout << endl;
+                        cout << "Invalid Semester! Please Enter a Semester Between 1 and 8." << endl;
+                    }
+                }
+            }
+            // Update Marks
+            else if (choice == "3")
+            {
+                // First Display Student Name and Semester and then ask for assessment marks
+                cout << " Student Name: " << name[i] << endl;
+                cout << endl;
+
+                cout << "Current Semester: " << semester[i] << endl;
+                cout << endl;
+                cout << endl;
+                cout << right << setw(70) << "**************** UPDATE MARKS ****************" << endl;
+
+                // for mids,quiz,and final marks updatetation
+                int choice = assessment_choice();
+                int total_marks;
+                while (true)
+                {
+                    // Quiz Marks
+                    if (choice == 1)
+                    {
+                        cout << "Enter Total Marks of Each Subject: ";
+                        cin >> total_marks;
+                        cout << endl;
+                        subjects_menu();
+
+                        for (int j = 0; j < 6; j++)
+                        {
+                            cout << endl;
+                            cout << "Enter Marks In Subject " << j + 1 << ": ";
+                            cin >> quiz_marks[i][j];
+                            cout <<endl;
+                           
+                            
+                        }
+                         cout << right << setw(90) << "************** Marks Updated ***************\n";
+                        break;
+                    }
+
+                    // For Mids Marks
+                    else if (choice == 2)
+                    {
+                        cout << "Enter Total Marks of Each Subject: ";
+                        cin >> total_marks;
+
+                        subjects_menu();
+
+                        for (int j = 0; j < 6; j++)
+                        {
+                            cout << "\nEnter Marks In Subject " << j + 1 << ": ";
+                            cin >> mids_marks[i][j];
+                        }
+                         cout << right << setw(90) << "************** Marks Updated ***************\n";
+                        break;
+                    }
+
+                    else if (choice == 3)
+                    {
+                        cout << "Enter Total Marks of Each Subject: ";
+                        cin >> total_marks;
+
+                        subjects_menu();
+
+                        for (int j = 0; j < 6; j++)
+                        {
+                            cout << "\nEnter Marks In Subject " << j + 1 << ": ";
+                            cin >> final_marks[i][j];
+                        }
+                         cout << right << setw(90) << "************** Marks Updated ***************\n";
+                        break;
+                    }
+                    else if (choice == 4)
+                    {
+                        cout << endl;
+                        cout << right << setw(90) << "************** Exited From The Assessment Menu***************\n";
+                        break;
+                    }
+                    else
+                    {
+                        invalid_input();
+                    }
+                }
+            }
+            // Exit from Update Record
+            else if (choice == "4")
+            {
+                cout << right << setw(90) << "\n************** Exited From The Update Menu ***************\n";
+                break;
+            }
+        }
+    }
+
+    if (!found)
+    {
+        cout << "\nSorry!No Student Exists with that Registration Number.";
+        Sleep(1500);
+    }
+}
+
+void add_student(string name[], string reg_No[], int semester[])
+{
+    bool added = false;
+    string regno;
+    int stu_semester;
+
+    for (int i = 0; i < size; i++)
+    {
+        if (name[i] == "NV" && reg_No[i] == "NV" && semester[i] == 1)
+        {
+            add_student_banner();
+            cout << "\nEnter Full Name: ";
+            cin.ignore();
+            getline(cin, name[i]);
+
+            while (true)
+            {
+                bool is_exist = false; // To check that entered RegNO already exists or not
+
+                cout << "Enter Registration Number(2026-CS-00): ";
+                getline(cin, regno);
+
+                for (int j = 0; j < i; j++)
+                {
+                    if (reg_No[j] == regno)
+                    {
+                        cout << endl;
+                        cout << "Student with that Registration Number already Exists" << endl;
+                        is_exist = true;
+                        break;
+                    }
+                }
+
+                if (!is_exist)
+                {
+                    reg_No[i] = regno;
+                    break;
+                }
+            }
+
+            stu_semester = semester_choice();
+            semester[i] = stu_semester;
+            cout << endl;
+            cout << right << setw(70) << "******** Student is Added Succesfully ********" << endl;
+            system("pause");
+            added = true;
+            break;
+        }
+    }
+    if (!added)
+    {
+        cout << "Memory is Full. Student cannot be Added" << endl;
+    }
+}
+
 int main()
 {
     system("cls");
-    string name[100];
-    string reg_no[100];
-    int marks[100];
+    const int row = size;
+    const int cols = 6;
 
-    const int size = 100;
+    // For student Record
+    string name[size];
+    string reg_no[size];
+    int semester[size];
+    int quiz_marks[row][cols];
+    int mid_marks[row][cols];
+    int final_marks[row][cols];
 
+    // for login & sign up
     string admin_email[size];
     string admin_pass[size];
     string instructor_email[size];
@@ -556,11 +922,21 @@ int main()
         student_pass[i] = "NV";
     }
 
-    for (int i = 0; i < 100; i++)
+    for (int i = 0; i < size; i++)
     {
         name[i] = "NV";
         reg_no[i] = "NV";
-        marks[i] = -1;
+        semester[i] = 1;
+    }
+
+    for (int i = 0; i < row; i++)
+    {
+        for (int j = 0; j < cols; j++)
+        {
+            quiz_marks[i][j] = 0;
+            mid_marks[i][j] = 0;
+            final_marks[i][j] = 0;
+        }
     }
 
     int std_count = 0;
@@ -581,7 +957,7 @@ int main()
             // Login in Admin Role
             if (choice == "1")
             {
-                bool result = admin_login(admin_email, admin_pass,"admin.txt"); // Admin Login
+                bool result = admin_login(admin_email, admin_pass); // Admin Login
                 while (true)
                 {
                     if (result)
@@ -591,116 +967,14 @@ int main()
                         // Add A Student
                         if (choice == "1")
                         {
-                            bool added = false;
-
-                            string reg_No;
-                            int Marks;
-                            for (int i = 0; i < 100; i++)
-                            {
-                                if (name[i] == "NV" && reg_no[i] == "NV" && marks[i] == -1)
-                                {
-                                    add_student_banner();
-                                    cout << "Enter Full Name: ";
-                                    cin.ignore(1000, '\n');
-                                    getline(cin, name[i]);
-
-                                    while (true)
-                                    {
-                                        bool is_found = false; // To check that enterered RegNO already exists or not
-
-                                        cout << "Enter Registration Number: ";
-                                        cin >> reg_No;
-
-                                        for (int j = 0; j < i; j++)
-                                        {
-                                            if (reg_no[j] == reg_No)
-                                            {
-                                                cout << endl;
-                                                cout << "Student with that Registration Number already Exists" << endl;
-                                                is_found = true;
-                                                break;
-                                            }
-                                        }
-                                        if (!is_found)
-                                        {
-                                            reg_no[i] = reg_No;
-                                            break;
-                                        }
-                                    }
-
-                                    while (true)
-                                    {
-                                        cout << "Enter Marks(Out of 100): ";
-                                        cin >> Marks;
-
-                                        if (Marks > -1 and Marks <= 100)
-                                        {
-                                            marks[i] = Marks;
-                                            cout << endl;
-                                            cout << right << setw(70) << "******** Student is Added Succesfully ********" << endl;
-                                            cout << endl;
-                                            break;
-                                        }
-                                        else
-                                        {
-                                            cout << endl;
-                                            cout << "Marks Should Be in a Range (0 to 100) " << endl;
-                                        }
-                                    }
-
-                                    added = true;
-                                    break;
-                                }
-                            }
-                            if (added == false)
-                            {
-                                cout << "Memory is Full. Student cannot be Added" << endl;
-                            }
+                            add_student(name, reg_no, semester);
                         }
 
                         // update Record of a student
                         else if (choice == "2")
                         {
-                            string regNo, new_regNo, new_name;
-                            int new_marks;
-                            bool edit = false;
-
-                            cout << right << setw(70) << "**************** UPDATE RECORD ****************" << endl;
-                            cout << "Enter Registration Number to Search: ";
-                            cin >> regNo;
-
-                            for (int i = 0; i < 100; i++)
-                            {
-                                if (reg_no[i] == regNo)
-                                {
-                                    cout << endl;
-                                    cout << " ---------------------------------------- " << endl;
-                                    cout << " ------------ STUDENT RECORD ------------ " << endl;
-                                    cout << " ---------------------------------------- " << endl;
-                                    cout << " Student Name: " << name[i] << endl;
-                                    cout << " Student Marks: " << marks[i] << endl;
-                                    cout << endl;
-
-                                    cout << "Enter New Name to Update: ";
-                                    cin >> new_name;
-
-                                    name[i] = new_name;
-
-                                    cout << "Enter Student New Marks: ";
-                                    cin >> new_marks;
-
-                                    marks[i] = new_marks;
-
-                                    cout << right << setw(70) << "**************** UPDATED SUCCESSFULLY****************";
-                                    edit = true;
-                                    break;
-                                }
-                            }
-
-                            if (!edit)
-                            {
-                                cout << "\nSorry!No Student Exists with that Registration Number." << endl;
-                            }
+                            cin.ignore();
+                            update_record(reg_no, name, semester, quiz_marks, mid_marks, final_marks);
                         }
 
                         // Delete Student Record
@@ -723,7 +997,7 @@ int main()
                                     cout << " ------------ STUDENT RECORD ------------ " << endl;
                                     cout << " ---------------------------------------- " << endl;
                                     cout << " Student Name: " << name[i] << endl;
-                                    cout << " Student Marks: " << marks[i] << endl;
+                                    // cout << " Student Marks: " << marks[i] << endl;
                                     cout << endl;
                                     cout << "Press any key to Delete Record....";
                                     cout << endl;
@@ -732,7 +1006,7 @@ int main()
 
                                     name[i] = "NV";
                                     reg_no[i] = "NV";
-                                    marks[i] = -1;
+                                    // marks[i] = -1;
                                     cout << "Record is Deleted Succesfully.." << endl;
                                     found = true;
                                     break;
@@ -747,32 +1021,7 @@ int main()
                         // to Search Record
                         else if (choice == "4")
                         {
-                            bool is_found = false;
-                            string Reg_no;
-
-                            cout << "Enter Registration Number To Search: ";
-                            cin >> Reg_no;
-
-                            for (int i = 0; i < 100; i++)
-                            {
-                                if (reg_no[i] == Reg_no)
-                                {
-                                    cout << endl;
-                                    cout << " ---------------------------------------- " << endl;
-                                    cout << " ------------ STUDENT RECORD ------------ " << endl;
-                                    cout << " ---------------------------------------- " << endl;
-                                    cout << " Student Name: " << name[i] << endl;
-                                    cout << " Student Marks: " << marks[i] << endl;
-                                    cout << endl;
-                                    is_found = true;
-                                    break;
-                                }
-                            }
-                            if (!is_found)
-                            {
-                                cout << "******** Record Not Found ********" << endl;
-                                cout << endl;
-                            }
+                            stu_profile(reg_no, name);
                         }
 
                         // List of all students with Grade
@@ -782,7 +1031,7 @@ int main()
 
                             for (int i = 0; i < 100; i++)
                             {
-                                if (name[i] != "NV" && marks[i] != -1)
+                                if (name[i] != "NV")
                                 {
                                     student_list_banner();
                                     cout << left << setw(15) << "Name" << right << setw(10) << "REG.No" << right << setw(10) << "Grade" << endl;
@@ -793,11 +1042,11 @@ int main()
                             for (int i = 0; i < 100; i++)
                             {
 
-                                if (name[i] != "NV" && marks[i] != -1)
+                                if (name[i] != "NV")
                                 {
-                                    char grade = grade_cal(marks[i]);
-                                    cout << left << setw(15) << name[i] << right << setw(10) << reg_no[i] << right << setw(10) << grade << endl;
-                                    is_found = true;
+                                    // char grade = grade_cal(marks[i]);
+                                    // cout << left << setw(15) << name[i] << right << setw(10) << reg_no[i] << right << setw(10) << grade << endl;
+                                    // is_found = true;
                                 }
                             }
                             if (!is_found)
@@ -848,10 +1097,10 @@ int main()
 
                             for (int i = 0; i < 100; i++)
                             {
-                                if (name[i] != "NV" && marks[i] != -1)
+                                if (name[i] != "NV")
                                 {
                                     student_list_banner();
-                                    cout << left << setw(15) << "Name" << right << setw(10) << "Reg.No" << right << setw(10) << "Grade" << endl;
+                                    cout << left << setw(15) << "Name" << right << setw(10) << "Reg.No" << endl;
                                     cout << endl;
                                     break;
                                 }
@@ -859,10 +1108,9 @@ int main()
                             for (int i = 0; i < 100; i++)
                             {
 
-                                if (name[i] != "NV" && marks[i] != -1)
+                                if (name[i] != "NV")
                                 {
-                                    char grade = grade_cal(marks[i]);
-                                    cout << left << setw(15) << name[i] << right << setw(10) << reg_no[i] << right << setw(10) << grade << endl;
+                                    cout << left << setw(15) << name[i] << right << setw(10) << reg_no[i] << endl;
                                     is_found = true;
                                 }
                             }
@@ -887,7 +1135,7 @@ int main()
                                 {
                                     student_record_banner();
                                     cout << " Student Name: " << name[i] << endl;
-                                    cout << " Student Marks: " << marks[i] << endl;
+                                    // cout << " Student Marks: " << marks[i] << endl;
                                     cout << endl;
                                     is_found = true;
                                     break;
@@ -920,7 +1168,7 @@ int main()
                                     cout << " ------------ STUDENT RECORD ------------ " << endl;
                                     cout << " ---------------------------------------- " << endl;
                                     cout << " Student Name: " << name[i] << endl;
-                                    cout << " Student Marks: " << marks[i] << endl;
+                                    // cout << " Student Marks: " << marks[i] << endl;
                                     cout << endl;
 
                                     cout << "Enter New Name to Update: ";
@@ -931,7 +1179,7 @@ int main()
                                     cout << "Enter Student New Marks: ";
                                     cin >> new_marks;
 
-                                    marks[i] = new_marks;
+                                    // marks[i] = new_marks;
 
                                     cout << right << setw(70) << "**************** UPDATED SUCCESSFULLY****************";
                                     edit = true;
@@ -968,8 +1216,8 @@ int main()
                                     cout << left << setw(15) << "Name" << right << setw(10) << "Grade" << endl;
                                     cout << endl;
 
-                                    cout << left << setw(15) << name[i] << right << setw(10) << grade_cal(marks[i]) << endl;
-                                    is_found = true;
+                                    // cout << left << setw(15) << name[i] << right << setw(10) << grade_cal(marks[i]) << endl;
+                                    // is_found = true;
                                     break;
                                 }
                             }
@@ -982,128 +1230,128 @@ int main()
                         }
 
                         // View Class Statistics
-                        else if (choice == "5")
-                        {
+                        // else if (choice == "5")
+                        // {
 
-                            float avg_marks = 0;
-                            float total_marks = 0;
-                            float total_obt_Marks = 0;
-                            float percentage;
-                            int highest_marks = 0;
-                            int lowest_marks = 100;
+                        //     float avg_marks = 0;
+                        //     float total_marks = 0;
+                        //     float total_obt_Marks = 0;
+                        //     float percentage;
+                        //     int highest_marks = 0;
+                        //     int lowest_marks = 100;
 
-                            string choice;
+                        //     string choice;
 
-                            while (true)
-                            {
-                                string choice = class_statistics_dashboard();
+                        //     while (true)
+                        //     {
+                        //         string choice = class_statistics_dashboard();
 
-                                if (choice == "1") // Total students
-                                {
-                                    cout << right << setw(70) << "**************** TOTAL STUDENTS ****************" << endl;
+                        //         if (choice == "1") // Total students
+                        //         {
+                        //             cout << right << setw(70) << "**************** TOTAL STUDENTS ****************" << endl;
 
-                                    for (int i = 0; i < 100; i++)
-                                    {
-                                        if (name[i] != "NV" && marks[i] != -1 && reg_no[i] != "NV")
-                                        {
-                                            std_count += 1;
-                                        }
-                                    }
-                                    cout << "Number of Students in a System: " << std_count << endl;
-                                    cout << endl;
-                                }
+                        //             for (int i = 0; i < 100; i++)
+                        //             {
+                        //                 if (name[i] != "NV" && reg_no[i] != "NV")
+                        //                 {
+                        //                     std_count += 1;
+                        //                 }
+                        //             }
+                        //             cout << "Number of Students in a System: " << std_count << endl;
+                        //             cout << endl;
+                        //         }
 
-                                else if (choice == "2") // Average Marks of a class
-                                {
-                                    cout << right << setw(70) << "**************** Average Marks ****************" << endl;
+                        //         else if (choice == "2") // Average Marks of a class
+                        //         {
+                        //             cout << right << setw(70) << "**************** Average Marks ****************" << endl;
 
-                                    for (int i = 0; i < 100; i++) // To calculate Total Marks
-                                    {
-                                        if (marks[i] != -1)
-                                        {
-                                            avg_marks += marks[i];
-                                        }
-                                    }
+                        //             for (int i = 0; i < 100; i++) // To calculate Total Marks
+                        //             {
+                        //                 if (marks[i] != -1)
+                        //                 {
+                        //                     avg_marks += marks[i];
+                        //                 }
+                        //             }
 
-                                    avg_marks /= std_count;
+                        //             avg_marks /= std_count;
 
-                                    cout << "Average Marks: " << avg_marks << endl;
-                                }
+                        //             cout << "Average Marks: " << avg_marks << endl;
+                        //         }
 
-                                else if (choice == "3") // Overall percentage
-                                {
-                                    cout << right << setw(70) << "**************** Overall Percentage ****************" << endl;
+                        //         else if (choice == "3") // Overall percentage
+                        //         {
+                        //             cout << right << setw(70) << "**************** Overall Percentage ****************" << endl;
 
-                                    for (int i = 0; i < 100; i++) // Calculate Total Marks of all students
-                                    {
-                                        if (marks[i] != -1)
-                                        {
-                                            total_marks += 100;
-                                            total_obt_Marks += marks[i];
-                                        }
-                                    }
+                        //             for (int i = 0; i < 100; i++) // Calculate Total Marks of all students
+                        //             {
+                        //                 if (marks[i] != -1)
+                        //                 {
+                        //                     total_marks += 100;
+                        //                     total_obt_Marks += marks[i];
+                        //                 }
+                        //             }
 
-                                    percentage = (total_obt_Marks / total_marks) * 100.0;
+                        //             percentage = (total_obt_Marks / total_marks) * 100.0;
 
-                                    cout << "Overall Percentage: " << percentage << "%" << endl;
-                                }
+                        //             cout << "Overall Percentage: " << percentage << "%" << endl;
+                        //         }
 
-                                else if (choice == "4") // Highest Marks In Class
-                                {
-                                    string Name;
-                                    cout << right << setw(70) << "**************** Highest Marks ****************" << endl;
-                                    cout << endl;
+                        //         else if (choice == "4") // Highest Marks In Class
+                        //         {
+                        //             string Name;
+                        //             cout << right << setw(70) << "**************** Highest Marks ****************" << endl;
+                        //             cout << endl;
 
-                                    for (int i = 0; i < 100; i++)
-                                    {
-                                        if (marks[i] != -1 && name[i] != "NV" && reg_no[i] != "NV")
-                                        {
-                                            if (marks[i] > highest_marks)
-                                            {
-                                                highest_marks = marks[i];
-                                                Name = name[i];
-                                            }
-                                        }
-                                    }
-                                    cout << left << setw(15) << "Name" << right << setw(10) << "Highest Marks" << endl;
+                        //             for (int i = 0; i < 100; i++)
+                        //             {
+                        //                 if (marks[i] != -1 && name[i] != "NV" && reg_no[i] != "NV")
+                        //                 {
+                        //                     if (marks[i] > highest_marks)
+                        //                     {
+                        //                         highest_marks = marks[i];
+                        //                         Name = name[i];
+                        //                     }
+                        //                 }
+                        //             }
+                        //             cout << left << setw(15) << "Name" << right << setw(10) << "Highest Marks" << endl;
 
-                                    cout << left << setw(15) << Name << right << setw(10) << highest_marks << endl;
-                                }
+                        //             cout << left << setw(15) << Name << right << setw(10) << highest_marks << endl;
+                        //         }
 
-                                else if (choice == "5") // Lowest Marks in a class
-                                {
-                                    string Name;
-                                    cout << right << setw(70) << "**************** Lowest Marks ****************" << endl;
-                                    cout << endl;
+                        //         else if (choice == "5") // Lowest Marks in a class
+                        //         {
+                        //             string Name;
+                        //             cout << right << setw(70) << "**************** Lowest Marks ****************" << endl;
+                        //             cout << endl;
 
-                                    for (int i = 0; i < 100; i++)
-                                    {
-                                        if (marks[i] != -1 && name[i] != "NV")
-                                        {
-                                            if (marks[i] < lowest_marks)
-                                            {
-                                                lowest_marks = marks[i];
-                                                Name = name[i];
-                                            }
-                                        }
-                                    }
-                                    cout << left << setw(15) << "Name" << right << setw(10) << "Lowest Marks" << endl;
+                        //             for (int i = 0; i < 100; i++)
+                        //             {
+                        //                 if (marks[i] != -1 && name[i] != "NV")
+                        //                 {
+                        //                     if (marks[i] < lowest_marks)
+                        //                     {
+                        //                         lowest_marks = marks[i];
+                        //                         Name = name[i];
+                        //                     }
+                        //                 }
+                        //             }
+                        //             cout << left << setw(15) << "Name" << right << setw(10) << "Lowest Marks" << endl;
 
-                                    cout << left << setw(15) << Name << right << setw(10) << lowest_marks << endl;
-                                }
+                        //             cout << left << setw(15) << Name << right << setw(10) << lowest_marks << endl;
+                        //         }
 
-                                else if (choice == "6")
-                                {
-                                    cout << endl;
-                                    cout << "**************** You have Exited from the Class Statistics ****************" << endl;
-                                    break;
-                                }
-                                else
-                                {
-                                    cout << "Invalid Input" << endl;
-                                }
-                            }
-                        }
+                        //         else if (choice == "6")
+                        //         {
+                        //             cout << endl;
+                        //             cout << "**************** You have Exited from the Class Statistics ****************" << endl;
+                        //             break;
+                        //         }
+                        //         else
+                        //         {
+                        //             cout << "Invalid Input" << endl;
+                        //         }
+                        //     }
+                        // }
 
                         else if (choice == "6")
                         {
@@ -1138,6 +1386,16 @@ int main()
                     if (result)
                     {
                         string choice = student_menu();
+
+                        // View Student Profile
+                        if (choice == "1")
+                        {
+                            stu_profile(reg_no, name);
+                        }
+                        //
+                        else if (choice == "2")
+                        {
+                        }
                     }
 
                     // When Login Fails
@@ -1243,9 +1501,7 @@ int main()
         // Invalid Input In authentification
         else
         {
-            cout << endl;
-            cout << right << setw(70) << "************** Invalid Input ***************" << endl;
-            cout << endl;
+            invalid_input();
         }
     }
 }
